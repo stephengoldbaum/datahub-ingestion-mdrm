@@ -1,0 +1,16 @@
+source:
+  type: mdrm
+  config:
+    reports:
+      - "FR Y-9C"
+
+sink:
+  type: datahub-rest
+  config:
+    server: "http://localhost:8080"
+    token: "eyJhbGciOiJIUzI1NiJ9.eyJhY3RvclR5cGUiOiJVU0VSIiwiYWN0b3JJZCI6ImFkbWluIiwidHlwZSI6IlBFUlNPTkFMIiwidmVyc2lvbiI6IjIiLCJqdGkiOiJjYjJkMzJmYy0wMDk2LTQ3ZTQtODY5Zi05NTVmOTc3NWJmNzgiLCJzdWIiOiJhZG1pbiIsImlzcyI6ImRhdGFodWItbWV0YWRhdGEtc2VydmljZSJ9.5M9CIChw61oZPQHik9B31vVVdF56VXDBCuECA5Xbu2U"
+    # max_threads: 1 sends batches serially in ASYNC_BATCH mode, ensuring
+    # the SP definition batch commits at GMS before value batches arrive.
+    # Without this, parallel batches race and GMS rejects values whose
+    # definition hasn't been committed yet.
+    max_threads: 1

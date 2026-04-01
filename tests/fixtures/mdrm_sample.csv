@@ -1,0 +1,12 @@
+PUBLIC
+Mnemonic,Item Code,Start Date,End Date,Item Name,Confidentiality,ItemType,Reporting Form,Description,SeriesGlossary,
+RCON,2170,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,Total Assets,N,F,FFIEC 031,The sum of all assets on the balance sheet.,Domestic Office Data - Call Report,
+RCON,3210,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,Total Deposits,N,F,FFIEC 031,Total deposits in domestic offices.,Domestic Office Data - Call Report,
+RCFD,2170,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,Total Assets,N,F,FFIEC 031,The sum of all assets on the consolidated balance sheet.,Consolidated Data - Call Report,
+RCFD,3210,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,Total Deposits,N,F,FFIEC 031,Total deposits consolidated.,Consolidated Data - Call Report,
+RIAD,4340,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,Net Income,N,F,FFIEC 031,Net income for the period.,Income Statement - Call Report,
+BHCK,2170,12/31/1986 12:00:00 AM,12/31/9999 12:00:00 AM,Total Assets,N,F,FR Y-9C,Total consolidated assets of the BHC.,Consolidated BHC Data,
+BHCK,4340,12/31/1986 12:00:00 AM,12/31/9999 12:00:00 AM,Net Income,N,F,FR Y-9C,Net income of the consolidated BHC.,Consolidated BHC Data,
+RSSD,9001,12/31/1978 12:00:00 AM,12/31/9999 12:00:00 AM,RSSD ID,N,S,FR Y-9C,Unique identifier assigned by the Federal Reserve.,RSSD Structural Data,
+RCON,9999,12/31/1978 12:00:00 AM,12/31/2010 12:00:00 AM,Discontinued Item,N,F,FFIEC 031,This item was discontinued in 2010.,,
+CUSM,0001,12/31/2000 12:00:00 AM,12/31/9999 12:00:00 AM,Custom Item,N,S,CUSTOM 001,A custom item with no filer type rule.,Custom Data,

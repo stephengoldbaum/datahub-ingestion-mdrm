@@ -1,0 +1,449 @@
+# MDRM Business Domain Mapping
+#
+# Rules are evaluated in order; first match wins.
+#
+# Rule types:
+#   numeric_range — applies when item_code is all digits (e.g. "2170")
+#   alpha_prefix  — applies when item_code begins with a letter (e.g. "A123")
+#   item_type     — fallback keyed on the ItemType field (F/D/J/R/S/E/P)
+#   default       — catch-all; must be last
+#
+# domain/subdomain values must match the ids defined in the domains block below.
+# Source: Federal Reserve MDRM code-range conventions and regulatory reporting structure.
+
+domains:
+  - id: credit_risk
+    name: "Credit Risk"
+    subdomains:
+      - id: loan_portfolio
+        name: "Loan Portfolio"
+      - id: credit_quality
+        name: "Credit Quality"
+      - id: allowances
+        name: "Allowances & Reserves"
+      - id: off_balance_sheet
+        name: "Off-Balance Sheet Commitments"
+
+  - id: liquidity_funding
+    name: "Liquidity & Funding"
+    subdomains:
+      - id: cash_securities
+        name: "Cash & Securities"
+      - id: deposits
+        name: "Deposits"
+      - id: borrowings
+        name: "Borrowings & Funding"
+      - id: balance_sheet_totals
+        name: "Balance Sheet Totals"
+
+  - id: capital_leverage
+    name: "Capital & Leverage"
+    subdomains:
+      - id: equity_capital
+        name: "Equity Capital"
+      - id: regulatory_capital
+        name: "Regulatory Capital"
+      - id: long_term_debt
+        name: "Long-Term Debt & Liabilities"
+
+  - id: market_risk
+    name: "Market Risk"
+    subdomains:
+      - id: derivatives
+        name: "Derivatives"
+      - id: interest_rate_risk
+        name: "Interest Rate Risk"
+      - id: trading
+        name: "Trading Assets & Liabilities"
+      - id: stress_testing
+        name: "Stress Testing & Projections"
+
+  - id: income_profitability
+    name: "Income & Profitability"
+    subdomains:
+      - id: interest_income_expense
+        name: "Interest Income & Expense"
+      - id: noninterest_income
+        name: "Non-Interest Income"
+      - id: expenses_provisions
+        name: "Expenses & Provisions"
+      - id: profitability
+        name: "Profitability & Retained Earnings"
+
+  - id: operational_data
+    name: "Operational Data"
+    subdomains:
+      - id: premises_equipment
+        name: "Premises & Equipment"
+      - id: other_assets
+        name: "Other Assets"
+
+  - id: regulatory_identifiers
+    name: "Regulatory Identifiers"
+    subdomains:
+      - id: structural_data
+        name: "Structural Data"
+      - id: reporting_metadata
+        name: "Reporting Metadata"
+
+rules:
+  # --- Numeric ranges ---
+  # Cash, due from banks, fed funds sold, investment securities
+  - type: numeric_range
+    min: 10
+    max: 1399
+    domain: liquidity_funding
+    subdomain: cash_securities
+
+  # Loans and leases by type
+  - type: numeric_range
+    min: 1400
+    max: 1799
+    domain: credit_risk
+    subdomain: loan_portfolio
+
+  # Allowance for loan and lease losses, other loan adjustments
+  - type: numeric_range
+    min: 1800
+    max: 1999
+    domain: credit_risk
+    subdomain: allowances
+
+  # Total assets and near-total balance sheet summaries
+  - type: numeric_range
+    min: 2000
+    max: 2199
+    domain: liquidity_funding
+    subdomain: balance_sheet_totals
+
+  # Premises, goodwill, intangibles, other assets
+  - type: numeric_range
+    min: 2200
+    max: 2899
+    domain: operational_data
+    subdomain: other_assets
+
+  # Domestic and foreign deposits
+  - type: numeric_range
+    min: 2900
+    max: 3299
+    domain: liquidity_funding
+    subdomain: deposits
+
+  # Short-term borrowings (fed funds purchased, repos)
+  - type: numeric_range
+    min: 3300
+    max: 3499
+    domain: liquidity_funding
+    subdomain: borrowings
+
+  # Long-term debt, subordinated notes
+  - type: numeric_range
+    min: 3500
+    max: 3699
+    domain: capital_leverage
+    subdomain: long_term_debt
+
+  # Trading liabilities
+  - type: numeric_range
+    min: 3700
+    max: 3799
+    domain: market_risk
+    subdomain: trading
+
+  # Other liabilities, total liabilities
+  - type: numeric_range
+    min: 3800
+    max: 3999
+    domain: capital_leverage
+    subdomain: long_term_debt
+
+  # Interest income (loans, securities, fed funds)
+  - type: numeric_range
+    min: 4000
+    max: 4399
+    domain: income_profitability
+    subdomain: interest_income_expense
+
+  # Net interest income, provision for loan losses
+  - type: numeric_range
+    min: 4400
+    max: 4459
+    domain: income_profitability
+    subdomain: expenses_provisions
+
+  # Non-interest income (service charges, trading gains)
+  - type: numeric_range
+    min: 4460
+    max: 4599
+    domain: income_profitability
+    subdomain: noninterest_income
+
+  # Charge-offs and recoveries by loan category
+  - type: numeric_range
+    min: 4600
+    max: 4799
+    domain: credit_risk
+    subdomain: credit_quality
+
+  # Non-interest expense (salaries, occupancy)
+  - type: numeric_range
+    min: 4800
+    max: 4999
+    domain: income_profitability
+    subdomain: expenses_provisions
+
+  # Net income, retained earnings
+  - type: numeric_range
+    min: 5000
+    max: 5199
+    domain: income_profitability
+    subdomain: profitability
+
+  # Equity capital components (common stock, surplus, retained earnings)
+  - type: numeric_range
+    min: 5200
+    max: 5999
+    domain: capital_leverage
+    subdomain: equity_capital
+
+  # Off-balance sheet loan commitments
+  - type: numeric_range
+    min: 6000
+    max: 6999
+    domain: credit_risk
+    subdomain: off_balance_sheet
+
+  # Derivatives — notional and fair value
+  - type: numeric_range
+    min: 7000
+    max: 7199
+    domain: market_risk
+    subdomain: derivatives
+
+  # Risk-weighted assets, capital ratios (Basel)
+  - type: numeric_range
+    min: 7200
+    max: 7399
+    domain: capital_leverage
+    subdomain: regulatory_capital
+
+  # Nonperforming loans, past-due, restructured credits
+  - type: numeric_range
+    min: 7400
+    max: 7999
+    domain: credit_risk
+    subdomain: credit_quality
+
+  # Market risk — interest rate sensitivity, VaR, duration
+  - type: numeric_range
+    min: 8000
+    max: 8999
+    domain: market_risk
+    subdomain: interest_rate_risk
+
+  # RSSD IDs, bank structure identifiers
+  - type: numeric_range
+    min: 9000
+    max: 9399
+    domain: regulatory_identifiers
+    subdomain: structural_data
+
+  # Reporting metadata — contact info, filing dates, codes
+  - type: numeric_range
+    min: 9400
+    max: 9799
+    domain: regulatory_identifiers
+    subdomain: reporting_metadata
+
+  # Discontinued items, special-purpose codes
+  - type: numeric_range
+    min: 9800
+    max: 9999
+    domain: regulatory_identifiers
+    subdomain: structural_data
+
+  # --- Alpha prefix rules (first character of alphanumeric item codes) ---
+  # A-series: FR Y-14A stress test / capital planning items
+  - type: alpha_prefix
+    prefix: "A"
+    domain: market_risk
+    subdomain: stress_testing
+
+  # B-series: balance sheet supplemental items
+  - type: alpha_prefix
+    prefix: "B"
+    domain: liquidity_funding
+    subdomain: balance_sheet_totals
+
+  # C-series: capital adequacy supplemental items
+  - type: alpha_prefix
+    prefix: "C"
+    domain: capital_leverage
+    subdomain: regulatory_capital
+
+  # D-series: derived income/expense measures
+  - type: alpha_prefix
+    prefix: "D"
+    domain: income_profitability
+    subdomain: profitability
+
+  # E-series: examination / supervisory data
+  - type: alpha_prefix
+    prefix: "E"
+    domain: regulatory_identifiers
+    subdomain: reporting_metadata
+
+  # F-series: interest and fee income supplemental
+  - type: alpha_prefix
+    prefix: "F"
+    domain: income_profitability
+    subdomain: interest_income_expense
+
+  # G-series: GSIB indicator measures
+  - type: alpha_prefix
+    prefix: "G"
+    domain: capital_leverage
+    subdomain: regulatory_capital
+
+  # H-series: held-for-sale and held-for-investment loan items
+  - type: alpha_prefix
+    prefix: "H"
+    domain: credit_risk
+    subdomain: loan_portfolio
+
+  # I-series: investment securities detail
+  - type: alpha_prefix
+    prefix: "I"
+    domain: liquidity_funding
+    subdomain: cash_securities
+
+  # J-series: delinquency and nonperforming loan detail
+  - type: alpha_prefix
+    prefix: "J"
+    domain: credit_risk
+    subdomain: credit_quality
+
+  # K-series: operational and other
+  - type: alpha_prefix
+    prefix: "K"
+    domain: operational_data
+    subdomain: other_assets
+
+  # L-series: liquidity coverage / net stable funding
+  - type: alpha_prefix
+    prefix: "L"
+    domain: liquidity_funding
+    subdomain: borrowings
+
+  # M-series: market risk supplemental measures
+  - type: alpha_prefix
+    prefix: "M"
+    domain: market_risk
+    subdomain: interest_rate_risk
+
+  # N-series: nonperforming / net charge-off supplemental
+  - type: alpha_prefix
+    prefix: "N"
+    domain: credit_risk
+    subdomain: credit_quality
+
+  # P-series: projected / stress-scenario items
+  - type: alpha_prefix
+    prefix: "P"
+    domain: market_risk
+    subdomain: stress_testing
+
+  # Q-series: capital ratio supplemental
+  - type: alpha_prefix
+    prefix: "Q"
+    domain: capital_leverage
+    subdomain: regulatory_capital
+
+  # R-series: rate / repricing sensitivity
+  - type: alpha_prefix
+    prefix: "R"
+    domain: market_risk
+    subdomain: interest_rate_risk
+
+  # S-series: structural / entity-level data
+  - type: alpha_prefix
+    prefix: "S"
+    domain: regulatory_identifiers
+    subdomain: structural_data
+
+  # T-series: trading positions and valuations
+  - type: alpha_prefix
+    prefix: "T"
+    domain: market_risk
+    subdomain: trading
+
+  # U-series: unallocated / miscellaneous
+  - type: alpha_prefix
+    prefix: "U"
+    domain: operational_data
+    subdomain: other_assets
+
+  # V-series: valuation / fair value adjustments
+  - type: alpha_prefix
+    prefix: "V"
+    domain: market_risk
+    subdomain: interest_rate_risk
+
+  # W/X/Y-series: supplemental operational items
+  - type: alpha_prefix
+    prefix: "W"
+    domain: operational_data
+    subdomain: other_assets
+
+  - type: alpha_prefix
+    prefix: "X"
+    domain: operational_data
+    subdomain: other_assets
+
+  - type: alpha_prefix
+    prefix: "Y"
+    domain: operational_data
+    subdomain: other_assets
+
+  # Z-series: catch-all structural
+  - type: alpha_prefix
+    prefix: "Z"
+    domain: regulatory_identifiers
+    subdomain: structural_data
+
+  # --- ItemType fallbacks (when code pattern doesn't match above) ---
+  # Structural items always go to Regulatory Identifiers
+  - type: item_type
+    value: "S"
+    domain: regulatory_identifiers
+    subdomain: structural_data
+
+  # Examination / supervisory
+  - type: item_type
+    value: "E"
+    domain: regulatory_identifiers
+    subdomain: reporting_metadata
+
+  # Rate items → Market Risk
+  - type: item_type
+    value: "R"
+    domain: market_risk
+    subdomain: interest_rate_risk
+
+  # Projected / stress items
+  - type: item_type
+    value: "J"
+    domain: market_risk
+    subdomain: stress_testing
+
+  # Percentage items → Income & Profitability ratios
+  - type: item_type
+    value: "P"
+    domain: income_profitability
+    subdomain: profitability
+
+  # --- Catch-all ---
+  - type: default
+    domain: operational_data
+    subdomain: other_assets
